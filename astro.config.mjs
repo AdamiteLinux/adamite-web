@@ -36,6 +36,7 @@ export default defineConfig({
           items: [
             'docs/software/apps',
             'docs/software/homebrew',
+            'docs/software/nix',
             'docs/software/netbird',
             'docs/software/shell',
           ],
