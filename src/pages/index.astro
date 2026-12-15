@@ -4,6 +4,10 @@ import '../styles/landing.css';
 import Command from '../components/Command.astro';
 import Crystal from '../components/Crystal.astro';
 import wordmark from '../assets/adamite-wordmark-dark.svg?url';
+// The official logos: Homebrew's from brew.sh, with its outline in the text colour so it shows on dark too,
+// and the Nix snowflake from NixOS/nixos-artwork (CC BY 4.0).
+import homebrewLogo from '../assets/logos/homebrew.svg?raw';
+import nixLogo from '../assets/logos/nix.svg?raw';
 
 const repo = 'https://github.com/lutvzn/adamite';
 // The ISO is built by a manual workflow and kept as that run's download for 7 days. It's too big for a
@@ -51,8 +55,7 @@ const description = 'A bootable Fedora image based on Anatase, with Plasma, Hypr
           <a class="button" href={iso}>Download the ISO</a>
           <p class="after">
             Experimental: it starts niri without installing anything, and installs Adamite on Fedora's bootc
-            image, without KDE, erasing the disk you choose. Open the newest successful run and download
-            <code>adamite-experimental-iso</code>; GitHub asks you to sign in and keeps it for 7 days.
+            image, without KDE, erasing the disk you choose. Open the newest successful run and download <code>adamite-experimental-iso</code>; GitHub asks you to sign in and keeps it for 7 days.
           </p>
           <h2 class="switch">Already on Anatase?</h2>
           <Command code="sudo bootc switch i.adamite.org/adamite" label="switch to Adamite" />
@@ -64,28 +67,34 @@ const description = 'A bootable Fedora image based on Anatase, with Plasma, Hypr
 
     <main id="main">
       <section>
-        <div class="wrap">
-          <h2>Homebrew, kept to its own user</h2>
-          <p>
-            <code>brew</code> works as usual, but runs as a separate <code>linuxbrew</code> user through
-            brew-proxy, so the programs you run can't change what Homebrew installed. Installing asks for an
-            admin password, and timers keep Homebrew and its packages updated.
-          </p>
-          <Command code="brew install btop" label="install a package with Homebrew" />
-          <p><a href="/docs/software/homebrew/">How Homebrew works on Adamite</a></p>
+        <div class="wrap split logo-first">
+          <div class="logo"><Fragment set:html={homebrewLogo} /></div>
+          <div>
+            <h2>Homebrew, kept to its own user</h2>
+            <p>
+              <code>brew</code> works as usual, but runs as a separate <code>linuxbrew</code> user through
+              brew-proxy, so the programs you run can't change what Homebrew installed. Installing asks for an
+              admin password, and timers keep Homebrew and its packages updated.
+            </p>
+            <Command code="brew install btop" label="install a package with Homebrew" />
+            <p><a href="/docs/software/homebrew/">How Homebrew works on Adamite</a></p>
+          </div>
         </div>
       </section>
 
       <section>
-        <div class="wrap">
-          <h2>Nix, with flakes</h2>
-          <p>
-            Nix from Fedora, in multi-user mode with flakes and the <code>nix</code> command turned on. The store
-            lives in <code>/var/lib/nix</code>, so your packages and profiles survive image updates, and SELinux
-            stays enforcing.
-          </p>
-          <Command code="nix profile add nixpkgs#hello" label="install a package with Nix" />
-          <p><a href="/docs/software/nix/">Using Nix on Adamite</a></p>
+        <div class="wrap split">
+          <div>
+            <h2>Nix, with flakes</h2>
+            <p>
+              Nix from Fedora, in multi-user mode with flakes and the <code>nix</code> command turned on. The store
+              lives in <code>/var/lib/nix</code>, so your packages and profiles survive image updates, and SELinux
+              stays enforcing.
+            </p>
+            <Command code="nix profile add nixpkgs#hello" label="install a package with Nix" />
+            <p><a href="/docs/software/nix/">Using Nix on Adamite</a></p>
+          </div>
+          <div class="logo"><Fragment set:html={nixLogo} /></div>
         </div>
       </section>
 

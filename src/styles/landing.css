@@ -54,7 +54,16 @@ h1 { font-size: clamp(3rem, 8vw, 6.25rem); line-height: 0.95; letter-spacing: -0
 .button:hover { background: #7ff0e4; }
 .button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 .switch { font-size: 1.15rem; color: #fff; margin: 2rem 0 0.75rem; }
-section > .wrap > .command { margin-top: 1.25rem; }
+section .command { margin-top: 1.25rem; }
+
+/* Homebrew and Nix: big logos that alternate sides, continuing the hero's text-left, crystal-right. */
+.split { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 2rem 4rem; align-items: center; }
+.split.logo-first { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+.logo {
+  display: grid; place-items: center; width: min(100%, 25rem); aspect-ratio: 1; margin-inline: auto;
+  border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 14%, transparent), transparent);
+}
+.logo svg { display: block; height: 84%; width: auto; }
 .crystal { display: block; width: min(100%, 25rem); margin-inline: auto; padding: 0; border: 0; background: none; }
 .crystal svg { display: block; width: 100%; height: auto; }
 .crystal:enabled { cursor: pointer; }
@@ -81,6 +90,7 @@ footer nav { display: flex; flex-wrap: wrap; gap: 1.5rem; }
 }
 
 @media (max-width: 40rem) {
-  .pitch { grid-template-columns: minmax(0, 1fr); }
+  .pitch, .split, .split.logo-first { grid-template-columns: minmax(0, 1fr); }
+  .logo { width: min(100%, 11rem); margin-inline: 0; grid-row: 1; }
   .crystal { width: min(100%, 11rem); margin-inline: 0; grid-row: 1; }
 }
