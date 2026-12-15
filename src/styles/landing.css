@@ -47,7 +47,14 @@ code { font-family: var(--mono); }
 .pitch { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 2rem 4rem; align-items: center; padding-block: 3rem 4rem; }
 h1 { font-size: clamp(3rem, 8vw, 6.25rem); line-height: 0.95; letter-spacing: -0.04em; color: #fff; }
 .lead { font-size: clamp(1.1rem, 1.8vw, 1.25rem); line-height: 1.5; max-width: 42ch; margin: 1rem 0 1.5rem; }
-.after { margin: 0.9rem 0 0; color: #a9d8d2; font-size: 0.98rem; }
+.after { margin: 0.9rem 0 0; color: #a9d8d2; font-size: 0.98rem; max-width: 60ch; }
+.after code { font-size: 0.9em; }
+.button { display: inline-block; padding: 0.85rem 1.5rem; border-radius: 12px; background: var(--facet-2); color: var(--deep); font-weight: 700; text-decoration: none; }
+.hero a.button { color: var(--deep); }
+.button:hover { background: #7ff0e4; }
+.button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.switch { font-size: 1.15rem; color: #fff; margin: 2rem 0 0.75rem; }
+section > .wrap > .command { margin-top: 1.25rem; }
 .crystal { display: block; width: min(100%, 25rem); margin-inline: auto; padding: 0; border: 0; background: none; }
 .crystal svg { display: block; width: 100%; height: auto; }
 .crystal:enabled { cursor: pointer; }

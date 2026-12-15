@@ -6,6 +6,9 @@ import Crystal from '../components/Crystal.astro';
 import wordmark from '../assets/adamite-wordmark-dark.svg?url';
 
 const repo = 'https://github.com/lutvzn/adamite';
+// The ISO is built by a manual workflow and kept as that run's download for 7 days. It's too big for a
+// GitHub release (2 GiB per file), so this points at the workflow until the ISO has a host of its own.
+const iso = `${repo}/actions/workflows/iso.yml`;
 const description = 'A bootable Fedora image based on Anatase, with Plasma, Hyprland, niri, Sway and labwc.';
 ---
 <!doctype html>
@@ -44,9 +47,16 @@ const description = 'A bootable Fedora image based on Anatase, with Plasma, Hypr
       <div class="wrap pitch">
         <div>
           <h1>Anatase<br /> with a few<br /> extras</h1>
-          <p class="lead">Adamite is a bootable Fedora image based on Anatase. Plasma is still the default.</p>
+          <p class="lead">Adamite is a bootable Fedora image based on Anatase. Try it live from a USB stick, then install it with touch, a game controller or a keyboard.</p>
+          <a class="button" href={iso}>Download the ISO</a>
+          <p class="after">
+            Experimental: it starts niri without installing anything, and installs Adamite on Fedora's bootc
+            image, without KDE, erasing the disk you choose. Open the newest successful run and download
+            <code>adamite-experimental-iso</code>; GitHub asks you to sign in and keeps it for 7 days.
+          </p>
+          <h2 class="switch">Already on Anatase?</h2>
           <Command code="sudo bootc switch i.adamite.org/adamite" label="switch to Adamite" />
-          <p class="after">Run on your Anatase host, then restart. <a href="/docs/start/install/">Switching guide</a></p>
+          <p class="after">Run on your Anatase host, then restart. Plasma stays the default. <a href="/docs/start/install/">Switching guide</a></p>
         </div>
         <Crystal />
       </div>
@@ -55,13 +65,38 @@ const description = 'A bootable Fedora image based on Anatase, with Plasma, Hypr
     <main id="main">
       <section>
         <div class="wrap">
+          <h2>Homebrew, kept to its own user</h2>
+          <p>
+            <code>brew</code> works as usual, but runs as a separate <code>linuxbrew</code> user through
+            brew-proxy, so the programs you run can't change what Homebrew installed. Installing asks for an
+            admin password, and timers keep Homebrew and its packages updated.
+          </p>
+          <Command code="brew install btop" label="install a package with Homebrew" />
+          <p><a href="/docs/software/homebrew/">How Homebrew works on Adamite</a></p>
+        </div>
+      </section>
+
+      <section>
+        <div class="wrap">
+          <h2>Nix, with flakes</h2>
+          <p>
+            Nix from Fedora, in multi-user mode with flakes and the <code>nix</code> command turned on. The store
+            lives in <code>/var/lib/nix</code>, so your packages and profiles survive image updates, and SELinux
+            stays enforcing.
+          </p>
+          <Command code="nix profile add nixpkgs#hello" label="install a package with Nix" />
+          <p><a href="/docs/software/nix/">Using Nix on Adamite</a></p>
+        </div>
+      </section>
+
+      <section>
+        <div class="wrap">
           <h2>What Adamite adds</h2>
           <ul class="features">
             <li>
               <a href="/docs/desktop/sessions/">Hyprland, niri, Sway and labwc</a> with the Noctalia shell.
               Choose a session at login. See the <a href="/docs/desktop/shortcuts/">keyboard shortcuts</a>.
             </li>
-            <li><a href="/docs/software/homebrew/">Homebrew through brew-proxy</a>, which runs brew commands under a dedicated user.</li>
             <li><a href="/docs/software/apps/">foot, Brave Origin and ffmpeg</a> with H.264 and H.265 encoding, plus <a href="/docs/software/netbird/">NetBird</a>.</li>
           </ul>
           <p>The kernel, drivers, Gamemode and updater still come from Anatase. See <a href="/docs/start/differences/">all differences</a> and <a href="/docs/reference/package-sources/">package sources and signing keys</a>.</p>
