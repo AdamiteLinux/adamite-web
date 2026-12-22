@@ -12,6 +12,7 @@ import nixLogo from '../assets/logos/nix.svg?raw';
 const repo = 'https://github.com/lutvzn/adamite';
 // Replaced by each run of the Build ISO workflow in the adamite repository.
 const iso = 'https://iso.adamite.org/adamite.iso';
+const torrent = 'https://iso.adamite.org/adamite.torrent';
 const description = 'Adamite is a bootable Fedora image for handhelds and controllers. Try it live from a USB stick.';
 ---
 <!doctype html>
@@ -52,6 +53,7 @@ const description = 'Adamite is a bootable Fedora image for handhelds and contro
           <h1>Boot into<br /> Adamite</h1>
           <p class="lead">Adamite is a bootable Fedora image for handhelds and controllers. Try it live from a USB stick, then install it with touch, a game controller or a keyboard.</p>
           <a class="button" href={iso}>Download the ISO</a>
+          <p><a href={torrent}>Or download it with BitTorrent</a></p>
         </div>
         <Crystal />
       </div>
