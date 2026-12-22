@@ -21,4 +21,4 @@ No. `bootc upgrade` (also called `bootc update`) checks for updates at your curr
 
 ## Where can I report a problem?
 
-Report Adamite problems in the [issue tracker](https://github.com/lutvzn/adamite/issues).
+Report Adamite problems in the [issue tracker](https://github.com/AdamiteLinux/adamite/issues).

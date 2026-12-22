@@ -15,7 +15,7 @@ export default defineConfig({
         replacesTitle: true,
       },
       customCss: ['./src/styles/fonts.css', './src/styles/docs.css'],
-      social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/lutvzn/adamite' }],
+      social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/AdamiteLinux/adamite' }],
       sidebar: [
         {
           label: 'Start here',

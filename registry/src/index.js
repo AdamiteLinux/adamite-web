@@ -1,7 +1,7 @@
-// Read-only front for public GHCR images: i.adamite.org/adamite -> ghcr.io/lutvzn/adamite.
+// Read-only front for public GHCR images: i.adamite.org/adamite -> ghcr.io/adamitelinux/adamite.
 // Manifests pass through here. Layers are redirected to GitHub's storage, so their
 // traffic doesn't go through this Worker.
-const IMAGES = { adamite: "lutvzn/adamite" };
+const IMAGES = { adamite: "adamitelinux/adamite" };
 const error = (status, code) =>
   Response.json({ errors: [{ code, message: code }] }, { status });
 

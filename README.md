@@ -1,6 +1,6 @@
 # adamite-web
 
-The website for [Adamite](https://github.com/lutvzn/adamite): a landing page and docs, built with [Astro](https://astro.build) and [Starlight](https://starlight.astro.build) and served by Cloudflare Workers.
+The website for [Adamite](https://github.com/AdamiteLinux/adamite): a landing page and docs, built with [Astro](https://astro.build) and [Starlight](https://starlight.astro.build) and served by Cloudflare Workers.
 
 Every page is prerendered, so the site has no Worker script or Astro adapter. Cloudflare serves `dist/` as [static assets](https://developers.cloudflare.com/workers/static-assets/).
 
@@ -37,7 +37,7 @@ Once the site has an address, set `site` in `astro.config.mjs` to turn on canoni
 
 ## Registry
 
-`registry/` is a separate, read-only Worker that serves `ghcr.io/lutvzn/adamite` as `i.adamite.org/adamite`. Manifests pass through it, and layers redirect to GitHub's storage. It has no secrets and only reads public images.
+`registry/` is a separate, read-only Worker that serves `ghcr.io/adamitelinux/adamite` as `i.adamite.org/adamite`. Manifests pass through it, and layers redirect to GitHub's storage. It has no secrets and only reads public images.
 
 It deploys on its own, so site deploys don't affect it:
 

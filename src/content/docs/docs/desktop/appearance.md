@@ -29,4 +29,4 @@ foot uses the same terminal colours and `JetBrainsMono Nerd Font Mono` at 11 pt.
 
 ## Logo
 
-The bipyramid logo and the wordmark are in [`res/branding/`](https://github.com/lutvzn/adamite/tree/main/res/branding) as SVG and PNG. The wordmark's lettering is outlined from [Cantarell](https://gitlab.gnome.org/GNOME/cantarell-fonts) (OFL).
+The bipyramid logo and the wordmark are in [`res/branding/`](https://github.com/AdamiteLinux/adamite/tree/main/res/branding) as SVG and PNG. The wordmark's lettering is outlined from [Cantarell](https://gitlab.gnome.org/GNOME/cantarell-fonts) (OFL).

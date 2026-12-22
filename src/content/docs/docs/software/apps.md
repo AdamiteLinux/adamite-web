@@ -17,7 +17,7 @@ Adamite launches Brave with `--password-store=gnome-libsecret`, so it uses the o
 
 ## ffmpeg
 
-The `ffmpeg-full` package from [adamite-pkgs](https://github.com/lutvzn/adamite-pkgs) provides `ffmpeg` and `ffprobe` with H.264 and H.265 encoding (x264 and x265), AV1, VP9 and Opus, plus VA-API, NVENC and Vulkan acceleration on supported hardware. The two programs use their own copy of the FFmpeg libraries.
+The `ffmpeg-full` package from [adamite-pkgs](https://github.com/AdamiteLinux/adamite-pkgs) provides `ffmpeg` and `ffprobe` with H.264 and H.265 encoding (x264 and x265), AV1, VP9 and Opus, plus VA-API, NVENC and Vulkan acceleration on supported hardware. The two programs use their own copy of the FFmpeg libraries.
 
 ## Hex
 

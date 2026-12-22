@@ -31,4 +31,4 @@ The first time you start Gaming Mode, it offers to install Steam from Flathub. T
 
 ## Where they come from
 
-Noctalia, niri and labwc come from Fedora. Hyprland and its companion packages, including `hyprpm`, come from [adamite-pkgs](https://github.com/lutvzn/adamite-pkgs), which builds them from pinned upstream sources. The Hyprland package leaves out its default wallpapers.
+Noctalia, niri and labwc come from Fedora. Hyprland and its companion packages, including `hyprpm`, come from [adamite-pkgs](https://github.com/AdamiteLinux/adamite-pkgs), which builds them from pinned upstream sources. The Hyprland package leaves out its default wallpapers.

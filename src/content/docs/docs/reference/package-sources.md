@@ -5,7 +5,7 @@ description: Where Adamite gets its packages and how the build verifies them.
 
 Adamite is based on Fedora's `fedora-bootc` image and gets most packages from Fedora. For each third-party RPM repository below, the build:
 
-- Enables package signature checks and supplies the signing key from the project's [`keys/`](https://github.com/lutvzn/adamite/tree/main/keys) folder.
+- Enables package signature checks and supplies the signing key from the project's [`keys/`](https://github.com/AdamiteLinux/adamite/tree/main/keys) folder.
 - Limits the repository to the package names it needs.
 - Adds the repository to the DNF build command without writing a persistent repository configuration.
 
@@ -14,7 +14,7 @@ Adamite is based on Fedora's `fedora-bootc` image and gets most packages from Fe
 | `homebrew`, `brew-proxy`, `brew-proxy-selinux` | secureblue's COPR | `secureblue-copr.gpg` |
 | `brave-origin`, `brave-keyring` (if needed) | Brave's RPM repo | `brave.gpg` |
 | `netbird` | NetBird's RPM repo | `netbird.gpg` |
-| Hyprland, `hyprpm`, Hyprland libraries and helpers, `adamite-greeter`, `adamite-keyboard`, `adamite-installer`, `adamite-toolkit`, `steamos-manager`, `vpower`, `hhd`, `ffmpeg-full` | [adamite-pkgs](https://github.com/lutvzn/adamite-pkgs) | `lutvzn-packages.gpg` |
+| Hyprland, `hyprpm`, Hyprland libraries and helpers, `adamite-greeter`, `adamite-keyboard`, `adamite-installer`, `adamite-toolkit`, `steamos-manager`, `vpower`, `hhd`, `ffmpeg-full` | [adamite-pkgs](https://github.com/AdamiteLinux/adamite-pkgs) | `lutvzn-packages.gpg` |
 | `nvidia-driver-selinux` | negativo17's NVIDIA repo | `negativo17.gpg` |
 
 For NetBird and adamite-pkgs, the repo metadata is checked as well as the packages.
@@ -45,11 +45,11 @@ The Hex RPM, bitmap Noto Color Emoji and JetBrains Mono Nerd Font come from pinn
 
 ## The image itself
 
-The image is built on GitHub Actions and published to `ghcr.io/lutvzn/adamite`, which is also served as `i.adamite.org/adamite`. It carries the commit it was built from in the `org.opencontainers.image.revision` label:
+The image is built on GitHub Actions and published to `ghcr.io/adamitelinux/adamite`, which is also served as `i.adamite.org/adamite`. It carries the commit it was built from in the `org.opencontainers.image.revision` label:
 
 ```bash
 skopeo inspect --no-tags docker://i.adamite.org/adamite \
   | jq -r '.Labels["org.opencontainers.image.revision"]'
 ```
 
-The build workflow signs the candidate for `ghcr.io/lutvzn/adamite:latest` and verifies its signature before promoting that digest to `latest`. Use GHCR for [verified installation](https://github.com/lutvzn/adamite#verified-installation) with the [public image signing key](https://github.com/lutvzn/adamite/releases/tag/image-signing-key).
+The build workflow signs the candidate for `ghcr.io/adamitelinux/adamite:latest` and verifies its signature before promoting that digest to `latest`. Use GHCR for [verified installation](https://github.com/AdamiteLinux/adamite#verified-installation) with the [public image signing key](https://github.com/AdamiteLinux/adamite/releases/tag/image-signing-key).

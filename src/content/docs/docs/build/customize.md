@@ -3,12 +3,12 @@ title: Customize the image
 description: Build your own version of Adamite with a Containerfile.
 ---
 
-Adamite's [`Containerfile`](https://github.com/lutvzn/adamite/blob/main/Containerfile) starts from `registry.fedoraproject.org/fedora-bootc:45`, pinned by digest. It adds Adamite's desktop sessions, packages and system defaults. Build on an x86-64 machine with Podman.
+Adamite's [`Containerfile`](https://github.com/AdamiteLinux/adamite/blob/main/Containerfile) starts from `registry.fedoraproject.org/fedora-bootc:45`, pinned by digest. It adds Adamite's desktop sessions, packages and system defaults. Build on an x86-64 machine with Podman.
 
 ## Get the source
 
 ```bash
-git clone https://github.com/lutvzn/adamite.git
+git clone https://github.com/AdamiteLinux/adamite.git
 cd adamite
 ```
 
