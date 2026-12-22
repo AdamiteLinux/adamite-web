@@ -10,10 +10,9 @@ import homebrewLogo from '../assets/logos/homebrew.svg?raw';
 import nixLogo from '../assets/logos/nix.svg?raw';
 
 const repo = 'https://github.com/lutvzn/adamite';
-// The ISO is built by a manual workflow and kept as that run's download for 7 days. It's too big for a
-// GitHub release (2 GiB per file), so this points at the workflow until the ISO has a host of its own.
-const iso = `${repo}/actions/workflows/iso.yml`;
-const description = 'A bootable Fedora image based on Anatase, with Plasma, Hyprland, niri, Sway and labwc.';
+// Replaced by each run of the Build ISO workflow in the adamite repository.
+const iso = 'https://iso.adamite.org/adamite.iso';
+const description = 'Adamite is a bootable Fedora image for handhelds and controllers. Try it live from a USB stick.';
 ---
 <!doctype html>
 <html lang="en">
@@ -50,16 +49,9 @@ const description = 'A bootable Fedora image based on Anatase, with Plasma, Hypr
       </header>
       <div class="wrap pitch">
         <div>
-          <h1>Anatase<br /> with a few<br /> extras</h1>
-          <p class="lead">Adamite is a bootable Fedora image based on Anatase. Try it live from a USB stick, then install it with touch, a game controller or a keyboard.</p>
+          <h1>Boot into<br /> Adamite</h1>
+          <p class="lead">Adamite is a bootable Fedora image for handhelds and controllers. Try it live from a USB stick, then install it with touch, a game controller or a keyboard.</p>
           <a class="button" href={iso}>Download the ISO</a>
-          <p class="after">
-            Experimental: it starts niri without installing anything, and installs Adamite on Fedora's bootc
-            image, without KDE, erasing the disk you choose. Open the newest successful run and download <code>adamite-experimental-iso</code>; GitHub asks you to sign in and keeps it for 7 days.
-          </p>
-          <h2 class="switch">Already on Anatase?</h2>
-          <Command code="sudo bootc switch i.adamite.org/adamite" label="switch to Adamite" />
-          <p class="after">Run on your Anatase host, then restart. Plasma stays the default. <a href="/docs/start/install/">Switching guide</a></p>
         </div>
         <Crystal />
       </div>
@@ -70,11 +62,10 @@ const description = 'A bootable Fedora image based on Anatase, with Plasma, Hypr
         <div class="wrap split logo-first">
           <div class="logo"><Fragment set:html={homebrewLogo} /></div>
           <div>
-            <h2>Homebrew, kept to its own user</h2>
+            <h2>Your favorite tools, one brew away</h2>
             <p>
-              <code>brew</code> works as usual, but runs as a separate <code>linuxbrew</code> user through
-              brew-proxy, so the programs you run can't change what Homebrew installed. Installing asks for an
-              admin password, and timers keep Homebrew and its packages updated.
+              Install your favorite command-line tools with Homebrew, already set up on Adamite.
+              Your Homebrew packages update automatically.
             </p>
             <Command code="brew install btop" label="install a package with Homebrew" />
             <p><a href="/docs/software/homebrew/">How Homebrew works on Adamite</a></p>
@@ -85,11 +76,10 @@ const description = 'A bootable Fedora image based on Anatase, with Plasma, Hypr
       <section>
         <div class="wrap split">
           <div>
-            <h2>Nix, with flakes</h2>
+            <h2>Repeatable dev environments with Nix</h2>
             <p>
-              Nix from Fedora, in multi-user mode with flakes and the <code>nix</code> command turned on. The store
-              lives in <code>/var/lib/nix</code>, so your packages and profiles survive image updates, and SELinux
-              stays enforcing.
+              Use flakes to share the same tools and versions across machines, or try a new tool without adding it
+              to your setup. Your Nix packages stay in place when Adamite updates.
             </p>
             <Command code="nix profile add nixpkgs#hello" label="install a package with Nix" />
             <p><a href="/docs/software/nix/">Using Nix on Adamite</a></p>
@@ -100,39 +90,30 @@ const description = 'A bootable Fedora image based on Anatase, with Plasma, Hypr
 
       <section>
         <div class="wrap">
-          <h2>What Adamite adds</h2>
+          <h2>Make it your desktop or your console</h2>
           <ul class="features">
             <li>
-              <a href="/docs/desktop/sessions/">Hyprland, niri, Sway and labwc</a> with the Noctalia shell.
+              <a href="/docs/desktop/sessions/">niri, Hyprland and labwc</a> with the Noctalia shell.
               Choose a session at login. See the <a href="/docs/desktop/shortcuts/">keyboard shortcuts</a>.
             </li>
+            <li>Choose <a href="/docs/start/differences/#gaming-mode">Gaming Mode</a> at login to play in Steam's controller-friendly interface.</li>
             <li><a href="/docs/software/apps/">foot, Brave Origin and ffmpeg</a> with H.264 and H.265 encoding, plus <a href="/docs/software/netbird/">NetBird</a>.</li>
           </ul>
-          <p>The kernel, drivers, Gamemode and updater still come from Anatase. See <a href="/docs/start/differences/">all differences</a> and <a href="/docs/reference/package-sources/">package sources and signing keys</a>.</p>
         </div>
       </section>
 
       <section>
         <div class="wrap">
-          <h2>Roll back or switch back</h2>
-          <p>Run the command for the change you want, then restart.</p>
-          <div class="ways">
-            <div>
-              <h3>Boot the previous deployment</h3>
-              <Command code="sudo bootc rollback" label="roll back" />
-            </div>
-            <div>
-              <h3>Switch back to Anatase</h3>
-              <Command code="sudo bootc switch i.anatase.org/anatase:stable" label="return to Anatase" />
-            </div>
-          </div>
+          <h2>Roll back an update</h2>
+          <p>If an update gives you trouble, run this command and restart to boot the previous deployment.</p>
+          <Command code="sudo bootc rollback" label="roll back" />
         </div>
       </section>
     </main>
 
     <footer>
       <div class="wrap">
-        <p>Adamite is an unofficial <a href="https://anatase.org">Anatase</a> image.</p>
+        <p>Adamite is built on <a href="https://docs.fedoraproject.org/en-US/bootc/">Fedora bootc</a>.</p>
         <nav aria-label="Footer">
           <a href="/docs/build/customize/">Build your own</a>
           <a href={`${repo}/issues`}>Report a problem</a>

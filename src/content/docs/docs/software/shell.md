@@ -3,6 +3,6 @@ title: Default shell
 description: Bash is the default interactive shell on Adamite.
 ---
 
-Adamite keeps Bash as the default instead of automatically switching interactive sessions to zsh. It doesn't change your account's login shell.
+Bash is the default interactive shell. Adamite also includes zsh from Fedora.
 
-To use Anatase's zsh prompt and aliases, run `zsh` or select it in your terminal profile.
+Run `zsh` to start it in your current terminal, or configure your terminal to launch it by default. Neither changes your account's login shell.

@@ -1,20 +1,21 @@
 ---
 title: Package sources
-description: Where each package in Adamite comes from and which key it is checked against.
+description: Where Adamite gets its packages and how the build verifies them.
 ---
 
-Most packages come from Anatase or Fedora. The few from elsewhere are checked against a key stored in the repo's [`keys/`](https://github.com/lutvzn/adamite/tree/main/keys) folder. For each of these sources:
+Adamite is based on Fedora's `fedora-bootc` image and gets most packages from Fedora. For each third-party RPM repository below, the build:
 
-- Signature checks are on.
-- The repo is limited to the package names Adamite needs.
-- The repo is only used during the build and isn't kept in the image.
+- Enables package signature checks and supplies the signing key from the project's [`keys/`](https://github.com/lutvzn/adamite/tree/main/keys) folder.
+- Limits the repository to the package names it needs.
+- Adds the repository to the DNF build command without writing a persistent repository configuration.
 
 | Packages | Source | Key |
 | --- | --- | --- |
-| `homebrew`, `brew-proxy` | secureblue's COPR | `secureblue-copr.gpg` |
-| `brave-origin` | Brave's RPM repo | `brave.gpg` |
+| `homebrew`, `brew-proxy`, `brew-proxy-selinux` | secureblue's COPR | `secureblue-copr.gpg` |
+| `brave-origin`, `brave-keyring` (if needed) | Brave's RPM repo | `brave.gpg` |
 | `netbird` | NetBird's RPM repo | `netbird.gpg` |
-| Hyprland and its libraries, `ffmpeg-full` | [adamite-pkgs](https://github.com/lutvzn/adamite-pkgs) | `lutvzn-packages.gpg` |
+| Hyprland, `hyprpm`, Hyprland libraries and helpers, `adamite-greeter`, `adamite-keyboard`, `adamite-installer`, `adamite-toolkit`, `steamos-manager`, `vpower`, `hhd`, `ffmpeg-full` | [adamite-pkgs](https://github.com/lutvzn/adamite-pkgs) | `lutvzn-packages.gpg` |
+| `nvidia-driver-selinux` | negativo17's NVIDIA repo | `negativo17.gpg` |
 
 For NetBird and adamite-pkgs, the repo metadata is checked as well as the packages.
 
@@ -27,6 +28,7 @@ brave.gpg             DBF1 A116 C220 B8C7 164F  9823 0686 B784 2003 8257
                       B2A3 DCA3 50E6 7256 740D  F904 DE4E C67B E4B0 DCA0
 netbird.gpg           AA9C 09AA 9DEA 2F58 112B  40DF DFFE AB2F D267 A61F
 lutvzn-packages.gpg   A7CC 0893 6B30 B427 873E  2B2D 15DF 8D57 EA7D 3A64
+negativo17.gpg        0C5D 0F47 0484 AE2F C40A  9B65 97F3 0089 93E8 909B
 ```
 
 Check them yourself in a clone of the repo:
@@ -34,6 +36,12 @@ Check them yourself in a clone of the repo:
 ```bash
 gpg --show-keys --with-fingerprint keys/*.gpg
 ```
+
+## Other build inputs
+
+The Open Gaming Collective kernel and matching open NVIDIA driver RPMs come from a [Universal Blue image](https://github.com/ublue-os/akmods) pinned by digest. The build checks that the installed NVIDIA kernel module reports `ublue kernel` as its signer.
+
+The Hex RPM, bitmap Noto Color Emoji and JetBrains Mono Nerd Font come from pinned upstream releases. The build checks their SHA-256 hashes against the values in the Containerfile.
 
 ## The image itself
 
@@ -44,4 +52,4 @@ skopeo inspect --no-tags docker://i.adamite.org/adamite \
   | jq -r '.Labels["org.opencontainers.image.revision"]'
 ```
 
-The build workflow doesn't sign the published image.
+The build workflow signs the candidate for `ghcr.io/lutvzn/adamite:latest` and verifies its signature before promoting that digest to `latest`. Use GHCR for [verified installation](https://github.com/lutvzn/adamite#verified-installation) with the [public image signing key](https://github.com/lutvzn/adamite/releases/tag/image-signing-key).

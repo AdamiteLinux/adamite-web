@@ -47,18 +47,16 @@ code { font-family: var(--mono); }
 .pitch { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 2rem 4rem; align-items: center; padding-block: 3rem 4rem; }
 h1 { font-size: clamp(3rem, 8vw, 6.25rem); line-height: 0.95; letter-spacing: -0.04em; color: #fff; }
 .lead { font-size: clamp(1.1rem, 1.8vw, 1.25rem); line-height: 1.5; max-width: 42ch; margin: 1rem 0 1.5rem; }
-.after { margin: 0.9rem 0 0; color: #a9d8d2; font-size: 0.98rem; max-width: 60ch; }
-.after code { font-size: 0.9em; }
 .button { display: inline-block; padding: 0.85rem 1.5rem; border-radius: 12px; background: var(--facet-2); color: var(--deep); font-weight: 700; text-decoration: none; }
 .hero a.button { color: var(--deep); }
 .button:hover { background: #7ff0e4; }
 .button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
-.switch { font-size: 1.15rem; color: #fff; margin: 2rem 0 0.75rem; }
 section .command { margin-top: 1.25rem; }
 
 /* Homebrew and Nix: big logos that alternate sides, continuing the hero's text-left, crystal-right. */
 .split { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 2rem 4rem; align-items: center; }
 .split.logo-first { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+.split h2 { font-size: clamp(2rem, 4.5vw, 3.5rem); }
 .logo {
   display: grid; place-items: center; width: min(100%, 25rem); aspect-ratio: 1; margin-inline: auto;
   border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 14%, transparent), transparent);
@@ -76,9 +74,6 @@ section p { max-width: 68ch; margin: 1rem 0 0; }
 .features { max-width: 68ch; padding-inline-start: 1.25rem; }
 .features li + li { margin-top: 0.5rem; }
 
-.ways { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 2rem; margin-top: 1.5rem; }
-.ways h3 { font-size: 1.15rem; margin-bottom: 0.65rem; }
-
 footer { border-top: 1px solid var(--line); padding-block: 2.25rem; color: var(--muted); font-size: 0.95rem; }
 footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 3rem; }
 footer p { margin: 0; max-width: 56ch; }
@@ -86,7 +81,6 @@ footer nav { display: flex; flex-wrap: wrap; gap: 1.5rem; }
 
 @media (max-width: 52rem) {
   .pitch { gap: 1.5rem; padding-block: 2rem 3rem; }
-  .ways { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-width: 40rem) {

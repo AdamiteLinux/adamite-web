@@ -3,19 +3,17 @@ title: Update and roll back
 description: How Adamite updates, and how to return to the previous version.
 ---
 
-## Automatic updates
+## Update Adamite
 
-Anatase's updater works on Adamite too. It picks up new images and handles updates for you.
-
-## Update by hand
+Operating system updates are manual by default. To fetch and stage a new image, run:
 
 ```bash
-sudo bootc update
+sudo bootc upgrade
 ```
 
 Restart to use the new version.
 
-`bootc update` follows the image you are on. It doesn't change the image reference, so to follow a different image use `bootc switch`.
+Updates normally download only the package layers that changed. The first update after an offline USB install may download the full image.
 
 ## Roll back
 

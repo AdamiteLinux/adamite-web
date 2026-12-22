@@ -3,7 +3,7 @@ title: Customize the image
 description: Build your own version of Adamite with a Containerfile.
 ---
 
-Adamite is built from one `Containerfile`. Anything you would install or change in a Fedora container works here too.
+Adamite's [`Containerfile`](https://github.com/lutvzn/adamite/blob/main/Containerfile) starts from `registry.fedoraproject.org/fedora-bootc:45`, pinned by digest. It adds Adamite's desktop sessions, packages and system defaults. Build on an x86-64 machine with Podman.
 
 ## Get the source
 
@@ -12,24 +12,15 @@ git clone https://github.com/lutvzn/adamite.git
 cd adamite
 ```
 
-To start from stock Anatase instead, use the [upstream template](https://github.com/anatase-org/template).
-
-## Choose a base
-
-| Base | Use it to |
-| --- | --- |
-| `i.anatase.org/anatase:stable` | Extend Anatase, with Plasma |
-| `i.anatase.org/base:stable` | Bring a different desktop. It is Anatase without KDE. |
-
 ## Add a package
 
-Put your steps before the final cleanup:
+Add your package before the final package check and cleanup:
 
 ```dockerfile
 RUN dnf -y install --setopt=install_weak_deps=False btop
 ```
 
-Keep the cleanup as the last step, because bootc relies on it:
+Keep the cleanup as the last step:
 
 ```dockerfile
 RUN rm -rf /var && \
@@ -38,20 +29,23 @@ RUN rm -rf /var && \
 
 ## Test a build
 
-This builds the image without changing your system:
+Build and lint the image from the repository root without deploying it:
 
 ```bash
-podman build --pull=always -f Containerfile -t localhost/adamite-test .
+podman build -f Containerfile -t localhost/adamite-test .
+podman run --rm --network=none localhost/adamite-test bootc container lint
 ```
 
-## Use it
+## Use a local build
 
-On an Anatase system, this builds the image and switches to it. Run it again from time to time to get the latest versions.
+On an Adamite system installed from the Fedora-based ISO, run this from the checkout to build your modified `Containerfile` as `localhost/adamite:latest` and stage it for the next boot:
 
 ```bash
 ./update.sh
 ```
 
 :::caution
-`update.sh` changes the running system and needs root. Run it in a host terminal, not in a Space. If your IDE is in a Space, open the folder in a host terminal and run it there.
+`update.sh` requests root access and changes the host's boot deployment. Run it in a host terminal. Restart to boot the new image, and rerun the script to rebuild it when your source or packages change.
 :::
+
+To publish a build instead, see [Build on GitHub](/docs/build/github-actions/).

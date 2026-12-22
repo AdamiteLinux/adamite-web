@@ -1,33 +1,34 @@
 ---
 title: Sessions
-description: Plasma, Hyprland, niri, Sway and labwc on Adamite.
+description: Hyprland, niri, labwc and Gaming Mode on Adamite.
 ---
 
-Choose a session on the login screen. Plasma is the default.
+Choose a session on Adamite's login screen, which has a touch keyboard.
 
-| Session | How windows are arranged |
+| Session | Layout or interface |
 | --- | --- |
-| Plasma | KDE's full desktop, with floating windows |
 | Hyprland | Dynamic tiling: each new window splits the space of another |
 | niri | Scrollable tiling: windows sit in columns on an endless strip |
-| Sway | Manual tiling, compatible with i3 |
 | labwc | Stacking: floating windows with title bars |
+| Gaming Mode | Steam's console interface in Gamescope |
 
 ## Noctalia
 
-Hyprland, niri, Sway and labwc all run the [Noctalia](https://noctalia.dev) shell. It provides the bar, launcher, notifications, wallpaper, clipboard history, night light, idle handling and lock screen.
+Hyprland, niri and labwc all run the [Noctalia](https://noctalia.dev) shell. It provides the bar, launcher, notifications, wallpaper, clipboard history, night light, idle handling and lock screen.
 
 - With Hyprland and niri, `noctalia.service` starts it. It also works with those compositors' own default configs. If your config starts `noctalia` too, the service skips itself.
-- Sway and labwc don't start a systemd session, so Adamite's default configs start Noctalia. Keep that line if you write your own.
-- Noctalia never starts in Plasma.
+- With labwc, Adamite's `autostart` starts Noctalia and `labwc-session.target`. Keep both commands if you write your own.
 
 ## Shared behaviour
 
-- KWallet unlocks with your login password, so Brave and other apps find their saved passwords.
-- KDE apps such as Dolphin use Adamite Dark. A KDE colour scheme you saved, or your own `QT_QPA_PLATFORMTHEME`, still wins.
-- Screen sharing works in all of them. Hyprland uses its own portal, while Sway and labwc use xdg-desktop-portal-wlr.
-- Xwayland Video Bridge only starts in Plasma. Elsewhere its hidden window would be tiled and take up half the screen.
+- The oo7 keyring unlocks with your login password, so Brave and other apps can find their saved passwords across desktop sessions.
+- Hyprland uses its own screen-sharing portal, niri uses `xdg-desktop-portal-gnome`, and labwc uses `xdg-desktop-portal-wlr`. niri uses the GTK portal for file dialogs.
+- **Touch Keyboard** in the app launcher opens the on-screen keyboard. In niri and Hyprland you can also navigate windows with a controller, use the right stick as a mouse, and press it to open the keyboard.
+
+## Gaming Mode
+
+The first time you start Gaming Mode, it offers to install Steam from Flathub. To leave, choose **Switch to Desktop** in Steam. That returns you to the login screen, where you can pick a desktop session.
 
 ## Where they come from
 
-Noctalia, niri, Sway and labwc come from Fedora. Hyprland isn't in Fedora, so it is built from pinned upstream sources in [adamite-pkgs](https://github.com/lutvzn/adamite-pkgs). That build leaves out hyprpm (plugins) and Hyprland's 48 MB of default wallpapers.
+Noctalia, niri and labwc come from Fedora. Hyprland and its companion packages, including `hyprpm`, come from [adamite-pkgs](https://github.com/lutvzn/adamite-pkgs), which builds them from pinned upstream sources. The Hyprland package leaves out its default wallpapers.

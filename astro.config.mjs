@@ -7,7 +7,7 @@ export default defineConfig({
   integrations: [
     starlight({
       title: 'Adamite',
-      description: 'A bootable Linux image built on Anatase, with Plasma and four Wayland sessions.',
+      description: 'A bootable Fedora image for handhelds and controllers, with three Noctalia desktops and Gaming Mode.',
       logo: {
         light: './src/assets/adamite-wordmark.svg',
         dark: './src/assets/adamite-wordmark-dark.svg',

@@ -1,29 +1,24 @@
 ---
-title: Other desktops
-description: Example Containerfiles for GNOME, Cosmic, Cinnamon, XFCE and niri.
+title: Customize desktop defaults
+description: Change the desktop settings shipped in your own Adamite image.
 ---
 
-The [`examples/`](https://github.com/lutvzn/adamite/tree/main/examples) folder has Containerfiles for other desktops. They start from `i.anatase.org/base:stable`.
+The main `Containerfile` builds niri, Hyprland and labwc into the same image. All three use Noctalia and are available from Adamite's login screen. **Gaming Mode** is a separate session.
 
-| Desktop | Known limits |
-| --- | --- |
-| [GNOME](https://github.com/lutvzn/adamite/blob/main/examples/gnome.Containerfile) | You can only choose a session if your account has a password. |
-| [Cosmic](https://github.com/lutvzn/adamite/blob/main/examples/cosmic.Containerfile) | The first boot dialog doesn't scale on handhelds, so you need an external display. |
-| [Cinnamon](https://github.com/lutvzn/adamite/blob/main/examples/cinnamon.Containerfile) | See LightDM below. |
-| [XFCE](https://github.com/lutvzn/adamite/blob/main/examples/xfce.Containerfile) | See LightDM below. |
-| [niri](https://github.com/lutvzn/adamite/tree/main/examples/niri) | |
+## Edit the shipped configuration
 
-## LightDM
+The `Containerfile` copies these files into the image and adapts them during the build:
 
-Cinnamon and XFCE use LightDM as their login screen. On handhelds it has several problems:
+| Session | Files in the repository | Installed defaults |
+| --- | --- | --- |
+| niri | [`files/niri/config.kdl`](https://github.com/lutvzn/adamite/blob/main/files/niri/config.kdl) | `/etc/niri/config.kdl` |
+| Hyprland | [`files/hypr/hyprland.lua`](https://github.com/lutvzn/adamite/blob/main/files/hypr/hyprland.lua) | `/etc/xdg/hypr/hyprland.lua` |
+| labwc | [`files/labwc/`](https://github.com/lutvzn/adamite/tree/main/files/labwc) | `/etc/xdg/labwc/rc.xml` and `/etc/xdg/labwc/autostart` |
 
-- It ignores the panel rotation, so the Steam Deck's login screen is turned 90 degrees, as it is on other portrait panels.
-- Rotating the screen breaks the touchscreen.
-- Leaving Gamemode gives a black screen.
-- There is no virtual keyboard, so you can't log in without a physical one.
+Noctalia starts through a user service in niri and Hyprland. In labwc, the shipped `autostart` launches Noctalia, and the build adds a line that starts the systemd session target used by the desktop portal.
 
-## Build an example
+## Change the shared shell
 
-```bash
-podman build --pull=always -f examples/gnome.Containerfile -t localhost/adamite-gnome .
-```
+Edit [`files/noctalia/`](https://github.com/lutvzn/adamite/tree/main/files/noctalia) to change the shell's defaults. The build installs `config.toml` and the palettes under `/usr/share/adamite/noctalia/`. At login these defaults are copied into `~/.config/noctalia` if that directory is missing or empty.
+
+After editing the defaults, [build and test your image](/docs/build/customize/#test-a-build). Test with a fresh user account so existing user settings don't override the image defaults. For changes to a single account, see [Configure a session](/docs/desktop/configure/).

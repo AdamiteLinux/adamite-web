@@ -1,29 +1,19 @@
 ---
-title: Differences from Anatase
-description: What Adamite changes on top of Anatase and what stays the same.
+title: Fedora base and hardware
+description: Adamite's Fedora base, kernel, and setup for handheld gaming.
 ---
 
-Adamite is meant to stay compatible with Anatase, so you can switch between the two.
+Adamite starts from [Fedora bootc](https://docs.fedoraproject.org/en-US/bootc/) and adds graphics, audio, Wi-Fi, Bluetooth and the [Noctalia desktop sessions](/docs/desktop/sessions/).
 
-## Changed
+## Kernel and graphics
 
-| Area | Adamite |
-| --- | --- |
-| Name | System Settings and `fastfetch` show "Adamite". |
-| Logo | A faceted bipyramid in the launcher, About System, the Plasma splash, Steam's update screen and `fastfetch`. |
-| Plasma theme | Adamite (dark) is the default. Anatase's themes are still in System Settings. |
-| Wallpaper | KDE's Scarlet Tree, also on the lock and login screens. |
-| Sessions | Hyprland, niri, Sway and labwc are added next to Plasma. |
-| Shell | Interactive sessions stay in Bash instead of switching to zsh. |
-| Services | NetBird and the Homebrew setup and update units are enabled. |
+Adamite uses the Open Gaming Collective kernel and matching NVIDIA open modules from [Universal Blue](https://github.com/ublue-os/akmods). If you keep Secure Boot enabled, enroll Universal Blue's key before booting Adamite.
 
-## The same
+## Gaming Mode
 
-- The kernel, drivers, Gamemode, Handheld Daemon and updater come from Anatase.
-- Plasma is the default session and KWallet is the secret manager.
-- `ID=anatase` in `/usr/lib/os-release`. Only `NAME` and `PRETTY_NAME` change, so anything that checks for Anatase, including Steam and the updater, still works.
-- Anatase's own ffmpeg libraries. Adamite's `ffmpeg` uses a private copy.
+Select **Gaming Mode** at login to open Steam's console interface in [Gamescope](https://github.com/ValveSoftware/gamescope). On first launch, Adamite offers to install Steam from Flathub, which needs an internet connection.
 
-## Where you can still see Anatase
+- Steam's quick menu can adjust power and performance on devices SteamOS Manager has a profile for, such as the ROG Ally and Legion Go.
+- Handheld Daemon makes supported built-in controls appear as a controller Steam recognizes.
 
-Existing boot entries can still say Anatase. The early boot splash can still show its logo, since the initramfs isn't rebuilt.
+Steam's **Switch to Desktop** returns you to the login screen, where you can choose a desktop. To open Gaming Mode from a desktop session, sign out and select it at login.

@@ -5,28 +5,27 @@ description: Adamite's colours, themes and logo.
 
 The accent colour is the logo's turquoise, `#40e0d0`, with the darker `#0c6e66` on light backgrounds.
 
-## Plasma
+## Apps
 
-There are two global themes, Adamite and Adamite Light, with colour schemes based on Breeze's. Adamite (dark) is the default. Both use KDE's Scarlet Tree wallpaper unless you set your own, and so do the lock and login screens.
+Adamite defaults to a dark appearance in apps that follow the system preference, including Thunar and supported Flatpak apps.
 
-If you never picked a theme yourself, Plasma switches to Adamite at your next login, and back to Anatase's if you return to stock Anatase. Anatase's themes are still in System Settings.
-
-The login screen uses the Adamite theme. Settings you applied to it yourself still win.
-
-## Hyprland, niri, Sway and labwc
+## Hyprland, niri and labwc
 
 The default configs share one look:
 
-- 10 px gaps
+- 10 px gaps between tiled or snapped windows
 - 2 px turquoise border around the focused window, dark grey around the rest
-- 12 px rounded corners and soft shadows, except in Sway, which can't draw them
-- Title bars only in labwc
+- 12 px rounded corners and soft shadows
 
-In Hyprland, Sway and labwc, Noctalia's colours apply instead once you enable that compositor's template in Noctalia's settings. Sway picks them up on reload (<kbd>Super+Shift+C</kbd>) and labwc after `labwc -r`.
+labwc also adds window title bars.
+
+In Hyprland and labwc, you can use Noctalia's colours by enabling that compositor's template in Noctalia's settings. In labwc, run `labwc -r` to apply them.
 
 ## Noctalia and foot
 
-Noctalia has a full-width bar, the Scarlet Tree wallpaper and an "Adamite" palette, dark and light. foot uses the same terminal colours.
+Noctalia has a full-width bar, a top-centred launcher, Fedora's night wallpaper and an "Adamite" palette with dark and light variants. Its bottom dock shows in the overview in niri, and hides when the workspace has windows in Hyprland and labwc.
+
+foot uses the same terminal colours and `JetBrainsMono Nerd Font Mono` at 11 pt.
 
 ## Logo
 

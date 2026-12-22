@@ -1,21 +1,25 @@
 ---
 title: Overview
-description: Adamite is a bootable Linux image built on Anatase.
+description: Adamite is a bootable Fedora image for handhelds and controllers.
 ---
 
-Adamite is a bootable Fedora image based on [Anatase](https://anatase.org). You update or roll back the operating system as a whole with `bootc`.
+Adamite is a bootable image for handhelds and controllers, built directly on [Fedora bootc](https://docs.fedoraproject.org/en-US/bootc/). You update or roll back the operating system as a whole with `bootc`.
 
-Adamite keeps Plasma as the default and adds:
+At the touch-friendly login screen, choose a desktop or start Gaming Mode:
 
-- [Hyprland, niri, Sway and labwc](/docs/desktop/sessions/) with the [Noctalia](https://noctalia.dev) shell.
+- [niri, Hyprland and labwc](/docs/desktop/sessions/) with the [Noctalia](https://noctalia.dev) shell and [Adamite's light and dark palettes](/docs/desktop/appearance/).
+- [Gaming Mode](/docs/start/differences/#gaming-mode) for Steam's controller-friendly interface.
+
+The image also includes:
+
 - [Homebrew through brew-proxy](/docs/software/homebrew/), which runs brew commands under a dedicated user.
+- [Nix](/docs/software/nix/) with flakes enabled.
 - [foot, Brave Origin and ffmpeg](/docs/software/apps/) with H.264 and H.265 encoding, plus [NetBird](/docs/software/netbird/).
-- [Light and dark Plasma themes](/docs/desktop/appearance/), with the same palette in Noctalia.
 
-SELinux remains enforcing and the firewall stays on. The build checks third-party RPMs against [pinned signing keys](/docs/reference/package-sources/).
+SELinux is enforcing and the firewall is enabled. See [package sources and verification](/docs/reference/package-sources/) for what goes into the image.
 
 ## Install or build
 
-- [Switch an existing Anatase system to Adamite](/docs/start/install/).
+- [Try Adamite live and install it from USB](/docs/start/install/).
+- [Update or roll back Adamite](/docs/start/update/).
 - [Build a custom image](/docs/build/customize/).
-- [Compare Adamite with Anatase](/docs/start/differences/).

@@ -5,30 +5,20 @@ description: Common questions about Adamite.
 
 ## Can I switch desktops without reinstalling?
 
-Yes. You can rebase between desktop environments, and apart from secrets you should have few problems. If you run into one when rebasing back to KDE, [open an issue](https://github.com/lutvzn/adamite/issues).
+Yes. Sign out and choose niri, Hyprland or labwc at the login screen. All three are included and use the same home folder for your account.
 
 ## Will I lose my saved logins?
 
-Not between Anatase and Adamite with Plasma, or between Adamite's own sessions, since all of them use KWallet.
+Signing in to a different Adamite desktop with the same account keeps your saved logins. All three desktops use the same oo7 keyring, which unlocks with your login password. Brave Origin and other apps that use the system keyring can access their saved credentials in any of those sessions.
 
-You do lose them when you move to an image with a different secret manager. The [example desktops](/docs/build/desktops/) use oo7, which isn't ready for KDE yet. That affects browser logins and IDE credentials, such as the GitHub login in VS Code. Between the examples, your secrets are kept.
+## How do I enter or leave Gaming Mode?
 
-## Is there a "Return to Gamemode" shortcut on the base image?
-
-No. That shortcut and the autologin settings in Handheld Daemon are specific to KDE. You can set your desktop environment to log in to Gamemode automatically.
-
-## Why can't I choose a session in GNOME?
-
-GNOME only offers the session menu, the gear at the bottom right, if your account has a password. Otherwise it logs in automatically. This is a GNOME issue.
-
-## Why does my boot menu still say Anatase?
-
-Existing boot entries can keep the old name. The early boot splash can also show Anatase's logo, since the initramfs isn't rebuilt.
+Sign out of your desktop and choose **Gaming Mode** at the login screen. The first time, it offers to install Steam from Flathub. To leave, choose **Switch to Desktop** in Steam, then pick a desktop session at the login screen.
 
 ## Does `bootc update` move me to a renamed image?
 
-No. It follows the reference you are on. Use `bootc switch` to change it.
+No. `bootc upgrade` (also called `bootc update`) checks for updates at your current image reference.
 
-## Is Adamite an official Anatase image?
+## Where can I report a problem?
 
-No. It is a separate project built on Anatase. Report Adamite problems in [its own issue tracker](https://github.com/lutvzn/adamite/issues).
+Report Adamite problems in the [issue tracker](https://github.com/lutvzn/adamite/issues).

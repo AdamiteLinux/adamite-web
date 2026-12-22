@@ -1,11 +1,11 @@
 ---
 title: Wayland tools
-description: The small Wayland tools included for the non-Plasma sessions.
+description: Small Wayland tools included with Adamite.
 ---
 
-These come from Fedora and take about 4 MB together. None of them starts by itself.
+These tools come from Fedora.
 
-## For any session
+## Clipboard, displays and input
 
 | Tool | Use |
 | --- | --- |
@@ -16,20 +16,19 @@ These come from Fedora and take about 4 MB together. None of them starts by itse
 | `wtype` | Type text from scripts |
 | `wev` | Show key names for shortcuts |
 
-Plasma's display settings only work in Plasma, so use `wlr-randr` or `wdisplays` in the others.
+Display and input tools depend on the protocols your compositor supports. In Hyprland and niri, you can also set up monitors in your [compositor config](/docs/desktop/configure/).
 
-## For configs without Noctalia
+## Optional desktop tools
+
+Noctalia handles launching apps, notifications, night light and media controls by default. These tools are available if you want to use them in your own config.
 
 | Purpose | Tools |
 | --- | --- |
 | Launcher | `fuzzel`, `wofi` |
 | Notifications | `mako`, `dunst` |
 | Logout menu | `wlogout` |
-| Wallpaper | `swaybg` |
-| Locking and idle | `swaylock`, `swayidle` |
 | Night light | `wlsunset`, `gammastep` |
 | Brightness and media keys | `brightnessctl`, `playerctl` |
 | Screenshot editing | `swappy` |
-| Qt theming | `qt6ct` (used once you set `QT_QPA_PLATFORMTHEME=qt6ct`) |
 
-mako and dunst don't start on the first notification, so they can't take over from Plasma or Noctalia. Start the one you want from your compositor config, for example `exec mako` in Sway.
+`mako` and `dunst` don't start when a notification arrives. If you replace Noctalia, start your preferred notification daemon from your compositor config.

@@ -1,42 +1,18 @@
 ---
-title: Switch to Adamite
-description: Move an Anatase system to Adamite with bootc, and how to go back.
+title: Install Adamite
+description: Try Adamite live from USB and install it to a disk.
 ---
 
-You can switch an Anatase system to Adamite without reinstalling. If you don't have Anatase yet, follow its [installation guide](https://docs.anatase.org/basics/install) first.
+## Boot the live USB
 
-## Switch
+1. Download the [latest ISO](https://iso.adamite.org/adamite.iso). To check the download, get its [SHA-256 file](https://iso.adamite.org/adamite.iso.sha256) into the same folder and run `sha256sum -c adamite.iso.sha256`.
+2. Write the ISO to a USB stick with an image writer such as [Fedora Media Writer](https://github.com/FedoraQt/MediaWriter), then boot from it. If Secure Boot is enabled, Adamite requires Universal Blue's key to be enrolled.
+3. Adamite starts a live niri session and opens the installer. You can try the desktop without installing anything and open the installer again from the launcher when ready.
 
-```bash
-sudo bootc switch i.adamite.org/adamite
-```
+## Choose where to install
 
-Then restart. Run the command in a terminal on the host, not inside a Space.
+Back up your files before installing. You can erase an entire disk or install alongside a supported Windows or Linux installation by shrinking its partition. If you're keeping Windows and the installer needs to shrink it, turn off BitLocker and shut Windows down fully first.
 
-At your next login, Plasma changes to the Adamite theme unless you picked a theme yourself. Files in your home folder stay where they are.
+The installer normally downloads the latest Adamite image from GitHub Container Registry. For an offline install, select **Install from this USB stick** on the last page. This experimental option copies the image built into the ISO and needs about 4 GB of free memory.
 
-Check which image you are running with:
-
-```bash
-sudo bootc status
-```
-
-## Go back
-
-To return to the deployment you had before the switch, roll back and restart:
-
-```bash
-sudo bootc rollback
-```
-
-To follow stock Anatase again, switch to it and restart:
-
-```bash
-sudo bootc switch i.anatase.org/anatase:stable
-```
-
-If you picked an Adamite theme in Plasma yourself, choose another one after going back, since Anatase doesn't include Adamite's.
-
-:::note
-Plasma on Anatase and on Adamite both use KWallet, so your saved passwords carry over. Moving to an image with a different secret manager is another matter: see the [FAQ](/docs/reference/faq/#will-i-lose-my-saved-logins).
-:::
+On devices with a TPM 2.0 chip, the installer encrypts Adamite by default. Save the recovery key it shows before restarting. You may need it after a firmware update or a change to Secure Boot.
